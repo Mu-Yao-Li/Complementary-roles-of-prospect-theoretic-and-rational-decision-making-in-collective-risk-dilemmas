@@ -13,7 +13,7 @@ from theory.dynamics import equilibrium_roots
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results/theory/equilibria.csv"))
+    parser.add_argument("--output", type=Path, default=Path("results/figure2/equilibria.csv"))
     parser.add_argument("--risk-points", type=int, default=21)
     parser.add_argument("--grid-size", type=int, default=1001)
     return parser.parse_args()

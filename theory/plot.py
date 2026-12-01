@@ -12,7 +12,7 @@ import pandas as pd
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("figures/theory/equilibria.png"))
+    parser.add_argument("--output", type=Path, default=Path("figures/figure2/equilibria.png"))
     args = parser.parse_args()
 
     data = pd.read_csv(args.input)

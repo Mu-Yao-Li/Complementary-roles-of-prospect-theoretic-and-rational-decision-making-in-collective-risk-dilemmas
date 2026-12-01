@@ -12,7 +12,7 @@ import pandas as pd
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("figures/simulation/trajectories.png"))
+    parser.add_argument("--output", type=Path, default=Path("figures/figure5/trajectories.png"))
     args = parser.parse_args()
 
     data = pd.read_csv(args.input)
