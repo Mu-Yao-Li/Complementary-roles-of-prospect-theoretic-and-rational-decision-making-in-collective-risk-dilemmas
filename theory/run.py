@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from common.parameters import CPTParameters, GameParameters
-from theory.dynamics import equilibrium_table
+from theory.dynamics import equilibrium_roots
 
 
 def parse_args() -> argparse.Namespace:
@@ -26,14 +26,19 @@ def main() -> None:
     denominator = max(args.risk_points - 1, 1)
     risks = [float(value / denominator) for value in range(args.risk_points)]
     costs = [risk / 2.0 for risk in risks]
-    rows = equilibrium_table(
-        risks,
-        costs,
-        frames=("eut", "gain", "loss"),
-        game=game,
-        cpt=cpt,
-        grid_size=args.grid_size,
-    )
+    rows = []
+    for risk, cost in zip(risks, costs):
+        for frame in ("eut", "gain", "loss"):
+            rows.extend(
+                equilibrium_roots(
+                    risk,
+                    cost,
+                    frame,
+                    game=game,
+                    cpt=cpt,
+                    grid_size=args.grid_size,
+                )
+            )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(args.output, index=False)
     print(f"Wrote {len(rows)} equilibrium rows to {args.output}")
