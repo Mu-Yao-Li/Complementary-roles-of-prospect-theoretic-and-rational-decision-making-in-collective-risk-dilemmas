@@ -16,10 +16,14 @@ def main() -> None:
     parser.add_argument("--population-size", type=int, default=100)
     parser.add_argument("--generations", type=int, default=200)
     parser.add_argument("--replicates", type=int, default=8)
+    parser.add_argument("--strategy-mutation", type=float, default=0.0)
     parser.add_argument("--output", type=Path, default=Path("results/simulation/trajectories.csv"))
     args = parser.parse_args()
 
-    game = GameParameters(population_size=args.population_size)
+    game = GameParameters(
+        population_size=args.population_size,
+        strategy_mutation=args.strategy_mutation,
+    )
     cpt = CPTParameters()
     conditions = []
     for frame in ("gain", "loss"):

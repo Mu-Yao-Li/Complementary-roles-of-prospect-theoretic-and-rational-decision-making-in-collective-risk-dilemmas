@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
 from typing import Iterable
 
 import numpy as np
@@ -10,7 +9,6 @@ from scipy.optimize import brentq
 
 from common.parameters import CPTParameters, GameParameters
 from common.prospect_theory import (
-    Frame,
     eut_utility_difference,
     utility_difference,
 )

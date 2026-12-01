@@ -34,6 +34,7 @@ python -m simulation.run \
   --population-size 100 \
   --generations 200 \
   --replicates 8 \
+  --strategy-mutation 0.01 \
   --output results/simulation/trajectories.csv
 ```
 

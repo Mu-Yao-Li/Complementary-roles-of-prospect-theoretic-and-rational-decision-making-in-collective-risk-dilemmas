@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Literal
 
 import numpy as np
@@ -190,8 +189,11 @@ def simulate_run(
                 )
                 learner_index = int(rng.integers(game.group_size))
 
-            probability = table[old_total, learner_type]
-            new_strategy = int(rng.random() < probability)
+            if rng.random() < game.strategy_mutation:
+                new_strategy = 1 - learner_strategy
+            else:
+                probability = table[old_total, learner_type]
+                new_strategy = int(rng.random() < probability)
             new_category = 2 * learner_type + new_strategy
             counts[old_category] -= 1
             counts[new_category] += 1
