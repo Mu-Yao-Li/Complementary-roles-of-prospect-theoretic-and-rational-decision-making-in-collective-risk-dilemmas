@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+results/**/*.npy
+results/**/*.npz
+results/**/*.pkl
+figures/**/*.png
+figures/**/*.pdf
+figures/**/*.svg
+
